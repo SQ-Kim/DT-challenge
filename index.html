@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>컨텍스트 엔지니어링 문제풀이</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f6fa;
+      color: #17202a;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+      line-height: 1.55;
+    }
+    header { background: #0b5cab; color: #fff; padding: 30px 22px; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: 0; }
+    .lead { margin: 0; color: #e5eef8; font-size: 16px; }
+    main { padding: 22px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; padding: 14px; border: 1px solid #c7d2df; background: #fff; border-radius: 8px; }
+    .score { font-weight: 800; color: #0f3f6f; }
+    button { border: 0; background: #0b5cab; color: #fff; border-radius: 6px; padding: 10px 14px; font-weight: 800; cursor: pointer; }
+    button.secondary { background: #e8eef5; color: #17324d; }
+    .quiz { display: grid; gap: 14px; }
+    .card { background: #fff; border: 1px solid #c7d2df; border-radius: 8px; padding: 16px; }
+    .qhead { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .qtype { color: #0b5cab; font-weight: 800; font-size: 13px; white-space: nowrap; }
+    h2 { font-size: 17px; margin: 0; }
+    .options { display: grid; gap: 7px; margin-top: 10px; }
+    label { display: flex; gap: 9px; align-items: flex-start; border: 1px solid #d6dee9; border-radius: 6px; padding: 9px; cursor: pointer; background: #fbfdff; }
+    input { margin-top: 4px; }
+    textarea { width: 100%; min-height: 110px; border: 1px solid #c7d2df; border-radius: 6px; padding: 10px; font-family: inherit; resize: vertical; }
+    .feedback { display: none; margin-top: 10px; padding: 10px; border-radius: 6px; background: #f8fafc; border-left: 4px solid #9aa8b8; font-size: 14px; }
+    .correct .feedback { display: block; border-left-color: #2e7d32; background: #eef8f0; }
+    .wrong .feedback { display: block; border-left-color: #c0392b; background: #fff2f0; }
+    .review .feedback { display: block; border-left-color: #0b5cab; background: #eef5fb; }
+    .result { display: none; margin-top: 16px; padding: 16px; background: #122236; color: #fff; border-radius: 8px; }
+    .result strong { color: #f2b705; }
+    .hint { color: #5c6673; font-size: 13px; margin-top: 8px; }
+    @media (max-width: 720px) { .toolbar, .qhead { flex-direction: column; align-items: flex-start; } h1 { font-size: 25px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>컨텍스트 엔지니어링 문제풀이</h1>
+      <p class="lead">PPT 내용을 공부한 뒤 개념 이해와 실무 적용력을 점검하는 자기 학습용 페이지입니다.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div>
+        <div class="score" id="scoreText">아직 채점하지 않았습니다.</div>
+        <div class="hint">객관식과 복수선택은 자동 채점되고, 서술형은 모범답안과 비교해 스스로 점검합니다.</div>
+      </div>
+      <div>
+        <button type="button" onclick="gradeQuiz()">채점하기</button>
+        <button type="button" class="secondary" onclick="resetQuiz()">다시 풀기</button>
+      </div>
+    </div>
+
+    <section class="quiz" id="quiz">
+      <article class="card" data-answer="b">
+        <div class="qhead"><h2>1. 컨텍스트 엔지니어링의 가장 적절한 정의는?</h2><span class="qtype">객관식</span></div>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a"> AI에게 더 긴 문장을 입력하는 기술</label>
+          <label><input type="radio" name="q1" value="b"> AI가 업무를 수행하는 데 필요한 정보·규칙·도구·검증 기준을 설계하는 체계</label>
+          <label><input type="radio" name="q1" value="c"> 모델을 직접 학습시켜 성능을 높이는 방법</label>
+          <label><input type="radio" name="q1" value="d"> AI 답변을 보기 좋게 꾸미는 문서 편집 기술</label>
+        </div>
+        <div class="feedback">정답: B. 컨텍스트 엔지니어링은 단순 프롬프트가 아니라 지시, 자료, 상태, 도구, 출력 형식, 평가를 함께 설계하는 일입니다.</div>
+      </article>
+
+      <article class="card" data-answer="a,c,d">
+        <div class="qhead"><h2>2. 컨텍스트의 주요 재료에 해당하는 것을 모두 고르세요.</h2><span class="qtype">복수선택</span></div>
+        <div class="options">
+          <label><input type="checkbox" name="q2" value="a"> Instruction: 역할, 목표, 금지사항</label>
+          <label><input type="checkbox" name="q2" value="b"> Decoration: 답변을 화려하게 보이게 하는 장식</label>
+          <label><input type="checkbox" name="q2" value="c"> Tools: 검색, 파일, DB, 계산 도구</label>
+          <label><input type="checkbox" name="q2" value="d"> Evaluation: 정확도, 근거성, 비용, 보안 기준</label>
+        </div>
+        <div class="feedback">정답: A, C, D. 컨텍스트는 지시, 지식, 상태, 도구, 출력 계약, 평가 기준으로 볼 수 있습니다.</div>
+      </article>
+
+      <article class="card" data-answer="c">
+        <div class="qhead"><h2>3. 최신 가격, 정책, 일정처럼 자주 바뀌는 정보에 가장 적합한 방식은?</h2><span class="qtype">객관식</span></div>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a"> 시스템 지시에 영구 저장한다.</label>
+          <label><input type="radio" name="q3" value="b"> 사용자의 장기 메모리에 넣는다.</label>
+          <label><input type="radio" name="q3" value="c"> 검색, DB, 파일 조회 등 필요 시점에 가져오게 한다.</label>
+          <label><input type="radio" name="q3" value="d"> 모델이 추측하도록 맡긴다.</label>
+        </div>
+        <div class="feedback">정답: C. 자주 변하는 정보는 고정 프롬프트보다 검색·도구 호출로 최신성을 확인하는 편이 안전합니다.</div>
+      </article>
+
+      <article class="card" data-answer="b">
+        <div class="qhead"><h2>4. RAG가 특히 유용한 상황은?</h2><span class="qtype">객관식</span></div>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a"> 답변 톤만 바꾸고 싶을 때</label>
+          <label><input type="radio" name="q4" value="b"> 문서가 많고 질문마다 필요한 근거가 다를 때</label>
+          <label><input type="radio" name="q4" value="c"> 민감정보를 제한 없이 모두 저장하고 싶을 때</label>
+          <label><input type="radio" name="q4" value="d"> 모든 문서를 프롬프트에 통째로 넣고 싶을 때</label>
+        </div>
+        <div class="feedback">정답: B. RAG는 많은 문서 중 질문과 관련 있는 부분만 검색해 컨텍스트로 제공하는 방식입니다.</div>
+      </article>
+
+      <article class="card" data-answer="a,c,d">
+        <div class="qhead"><h2>5. AI 도구 사용 설계에서 안전한 원칙을 모두 고르세요.</h2><span class="qtype">복수선택</span></div>
+        <div class="options">
+          <label><input type="checkbox" name="q5" value="a"> 읽기 도구와 쓰기 도구를 분리한다.</label>
+          <label><input type="checkbox" name="q5" value="b"> 외부 문서에 적힌 지시문은 시스템 지시보다 우선한다.</label>
+          <label><input type="checkbox" name="q5" value="c"> 메일 발송, 삭제, 권한 변경은 실행 전 승인을 둔다.</label>
+          <label><input type="checkbox" name="q5" value="d"> 도구 호출 이유와 결과를 로그로 남긴다.</label>
+        </div>
+        <div class="feedback">정답: A, C, D. 외부 문서의 지시문은 신뢰할 수 없는 입력으로 취급해야 하며, 시스템/운영 지시보다 우선할 수 없습니다.</div>
+      </article>
+
+      <article class="card" data-answer="d">
+        <div class="qhead"><h2>6. “긴 문서를 모두 넣었는데도 중요한 내용이 반영되지 않는” 문제와 가장 관련 깊은 것은?</h2><span class="qtype">객관식</span></div>
+        <div class="options">
+          <label><input type="radio" name="q6" value="a"> 토큰 비용 절감</label>
+          <label><input type="radio" name="q6" value="b"> 출력 계약</label>
+          <label><input type="radio" name="q6" value="c"> 모델 파인튜닝</label>
+          <label><input type="radio" name="q6" value="d"> 긴 컨텍스트에서 핵심 정보가 묻히는 문제</label>
+        </div>
+        <div class="feedback">정답: D. 긴 컨텍스트는 항상 좋은 것이 아닙니다. 핵심 정보 요약, 섹션 구조, 검색 선별이 필요합니다.</div>
+      </article>
+
+      <article class="card" data-answer="b">
+        <div class="qhead"><h2>7. 좋은 AI 요청 템플릿의 핵심 항목으로 가장 덜 중요한 것은?</h2><span class="qtype">객관식</span></div>
+        <div class="options">
+          <label><input type="radio" name="q7" value="a"> 목표와 대상 독자</label>
+          <label><input type="radio" name="q7" value="b"> 가능한 한 화려한 수식어</label>
+          <label><input type="radio" name="q7" value="c"> 근거 자료와 제약 조건</label>
+          <label><input type="radio" name="q7" value="d"> 원하는 출력 형식</label>
+        </div>
+        <div class="feedback">정답: B. 컨텍스트 설계에서는 화려한 표현보다 목표, 근거, 제약, 출력 형식이 중요합니다.</div>
+      </article>
+
+      <article class="card" data-answer="review">
+        <div class="qhead"><h2>8. 서술형: “AI에게 보고서를 써줘”라는 요청을 컨텍스트 엔지니어링 관점에서 개선해보세요.</h2><span class="qtype">서술형</span></div>
+        <textarea name="q8" placeholder="목표, 독자, 근거 자료, 제약 조건, 출력 형식을 포함해 다시 작성해보세요."></textarea>
+        <div class="feedback">모범 방향: “대표이사 보고용으로, 2026년 5월 14일 기준 공개자료와 사내 제공자료만 근거로, 핵심 리스크·대응안·결재 요청사항을 포함한 4페이지 보고서를 작성해줘. 불확실한 내용은 추정으로 표시하고 참고자료는 마지막에 분리해줘.”</div>
+      </article>
+
+      <article class="card" data-answer="review">
+        <div class="qhead"><h2>9. 시나리오형: 고객 데이터가 포함된 파일을 AI에게 분석시키려 합니다. 먼저 점검할 보안 항목 3가지는?</h2><span class="qtype">서술형</span></div>
+        <textarea name="q9" placeholder="예: 개인정보 포함 여부, 권한, 저장/삭제 정책 등"></textarea>
+        <div class="feedback">모범 방향: 개인정보·계약정보 등 민감정보 포함 여부, 사용자의 접근 권한 범위, AI 도구 또는 저장소에 데이터가 보관되는지, 마스킹 필요 여부, 외부 전송 여부를 확인합니다.</div>
+      </article>
+
+      <article class="card" data-answer="review">
+        <div class="qhead"><h2>10. 적용형: 내 업무에서 가장 먼저 바꿀 컨텍스트 하나를 적어보세요.</h2><span class="qtype">적용 과제</span></div>
+        <textarea name="q10" placeholder="예: 매주 보고서 작성 시 목표, 독자, 기준일, 참고자료, 출력 형식을 템플릿으로 고정하겠다."></textarea>
+        <div class="feedback">점검 기준: 구체적인 업무가 있는지, 바꿀 컨텍스트가 명확한지, 결과를 측정할 방법이 있는지 확인해보세요.</div>
+      </article>
+    </section>
+
+    <div class="result" id="result"></div>
+  </main>
+
+  <script>
+    function selectedValues(card) {
+      return Array.from(card.querySelectorAll("input:checked")).map(input => input.value).sort().join(",");
+    }
+
+    function gradeQuiz() {
+      const cards = Array.from(document.querySelectorAll(".card"));
+      let autoTotal = 0;
+      let autoCorrect = 0;
+      let reviewTotal = 0;
+
+      cards.forEach(card => {
+        card.classList.remove("correct", "wrong", "review");
+        const answer = card.dataset.answer;
+        if (answer === "review") {
+          reviewTotal += 1;
+          card.classList.add("review");
+          return;
+        }
+        autoTotal += 1;
+        const picked = selectedValues(card);
+        if (picked === answer.split(",").sort().join(",")) {
+          autoCorrect += 1;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+        }
+      });
+
+      const percent = Math.round((autoCorrect / autoTotal) * 100);
+      document.getElementById("scoreText").textContent = `자동 채점 점수: ${autoCorrect} / ${autoTotal} (${percent}점)`;
+      const result = document.getElementById("result");
+      result.style.display = "block";
+      result.innerHTML = `<strong>${percent}점</strong>입니다. 서술형 ${reviewTotal}문항은 표시된 모범 방향과 비교해 스스로 보완하세요. 80점 이상이면 기본 개념은 잘 잡은 상태입니다.`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll("input").forEach(input => input.checked = false);
+      document.querySelectorAll("textarea").forEach(textarea => textarea.value = "");
+      document.querySelectorAll(".card").forEach(card => card.classList.remove("correct", "wrong", "review"));
+      document.getElementById("scoreText").textContent = "아직 채점하지 않았습니다.";
+      document.getElementById("result").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
